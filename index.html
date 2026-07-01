@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chrono — Multi-Mode Stopwatch</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Orbitron:wght@400;700;900&family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+  <!-- Screen-flash overlay (fires on target reached) -->
+  <div class="flash-overlay" id="flashOverlay"></div>
+
+  <!-- Notification banner -->
+  <div class="notif" id="notif"></div>
+
+  <!-- Floating background icons (populated by JS per mode) -->
+  <div class="float-icons" id="floatIcons"></div>
+
+  <!-- Concentric pulse rings -->
+  <div class="wallpaper">
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+  </div>
+
+  <!-- ═══════════════ APP ═══════════════ -->
+  <div class="app">
+
+    <!-- Header -->
+    <header>
+      <span class="logo" id="logoText">Chrono</span>
+      <div class="mode-tabs">
+        <button class="mode-tab active" data-mode="sport">⚡ Sport</button>
+        <button class="mode-tab"        data-mode="study">📐 Study</button>
+        <button class="mode-tab"        data-mode="game" >🎮 Game</button>
+      </div>
+    </header>
+
+    <!-- Clock card -->
+    <div class="clock-wrap" id="clockWrap">
+
+      <!-- Mode label -->
+      <div class="mode-label" id="modeLabel">Sport Mode — Stopwatch</div>
+
+      <!-- Time display: HH:MM:SS -->
+      <div class="time-display" id="timeDisplay">00:00:00</div>
+
+      <!-- Segment labels -->
+      <div class="time-labels">
+        <span class="time-label-seg">Hours</span>
+        <span class="time-label-seg">Min</span>
+        <span class="time-label-seg">Sec</span>
+      </div>
+
+      <!-- Milliseconds -->
+      <div class="milliseconds" id="msDisplay">.000</div>
+
+      <!-- Progress bar (visible when a target time is set) -->
+      <div class="progress-bar-wrap" id="progressWrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <!-- ── Target Time Setter (all modes) ── -->
+      <div class="time-setter" id="timeSetter">
+        <div class="setter-header">Set Target Time</div>
+        <div class="setter-inputs">
+
+          <div class="setter-group">
+            <label for="setHours">HH</label>
+            <input class="setter-num" type="number" id="setHours"
+                   min="0" max="23" value="0" placeholder="00">
+          </div>
+
+          <div class="setter-sep">:</div>
+
+          <div class="setter-group">
+            <label for="setMinutes">MM</label>
+            <input class="setter-num" type="number" id="setMinutes"
+                   min="0" max="59" value="0" placeholder="00">
+          </div>
+
+          <div class="setter-sep">:</div>
+
+          <div class="setter-group">
+            <label for="setSeconds">SS</label>
+            <input class="setter-num" type="number" id="setSeconds"
+                   min="0" max="59" value="0" placeholder="00">
+          </div>
+
+        </div>
+        <label class="setter-toggle">
+          <input type="checkbox" id="countdownToggle">
+          Count down from target time
+        </label>
+      </div>
+
+      <!-- ── Study Mode Stats Panel ── -->
+      <div class="study-mode-info" id="studyPanel">
+        <div class="study-stat">
+          <span class="sv" id="studyRounds">0</span>
+          <span class="sl">Rounds</span>
+        </div>
+        <div class="study-stat">
+          <span class="sv" id="studyAvg">—</span>
+          <span class="sl">Avg Lap</span>
+        </div>
+        <div class="study-stat">
+          <span class="sv" id="studyTotal">00:00</span>
+          <span class="sl">Total Time</span>
+        </div>
+      </div>
+
+      <!-- ── Game Mode Stats Panel ── -->
+      <div class="game-panel" id="gamePanel">
+        <div class="game-stat">
+          <div class="gv" id="gameScore">0</div>
+          <div class="gl">Score</div>
+        </div>
+        <div class="game-stat">
+          <div class="gv" id="gameBest">—</div>
+          <div class="gl">Best Split</div>
+        </div>
+        <div class="game-stat">
+          <div class="gv" id="gameStreak">0</div>
+          <div class="gl">Streak</div>
+        </div>
+      </div>
+
+      <!-- ── Control Buttons ── -->
+      <div class="controls">
+        <button class="btn btn-primary"   id="startStopBtn">START</button>
+        <button class="btn btn-secondary" id="lapBtn" disabled>LAP</button>
+        <button class="btn btn-danger"    id="resetBtn">RESET</button>
+      </div>
+
+    </div><!-- /.clock-wrap -->
+
+    <!-- ── Lap Times Panel ── -->
+    <div class="laps-wrap" id="lapsWrap">
+      <div class="laps-header">
+        <span class="laps-title">Lap Times</span>
+        <span class="laps-count" id="lapsCount">0 laps</span>
+      </div>
+      <div class="laps-list" id="lapsList"></div>
+    </div>
+
+  </div><!-- /.app -->
+
+  <!-- JavaScript -->
+  <script src="JS/script.js"></script>
+
+</body>
+</html>
